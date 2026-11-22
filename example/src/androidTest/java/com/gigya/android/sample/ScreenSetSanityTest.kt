@@ -277,7 +277,12 @@ class ScreenSetSanityTest {
         log("WebView detected — filling login form")
         dumpHierarchy("login sub-screen snapshot")
 
+        // Fill email, then dismiss keyboard so the password field scrolls into view.
         fillField(0, email, "Email")
+        device.pressBack()
+        device.waitForIdle()
+        Thread.sleep(1_000)
+
         fillField(1, password, "Password")
 
         logFieldValues()
