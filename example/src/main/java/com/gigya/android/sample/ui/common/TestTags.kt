@@ -20,6 +20,7 @@ object TestTags {
     const val BTN_SOCIAL_LOGIN = "btn_social_login"
     const val BTN_SSO = "btn_sso"
     const val BTN_SHOW_SCREENSET = "btn_show_screenset"
+    const val BTN_SHOW_NATIVE_SCREENSET = "btn_show_native_screenset"
     // endregion
 
     // region Account screen

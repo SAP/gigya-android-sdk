@@ -130,6 +130,21 @@ class LoginViewModel(
     }
 
     /**
+     * Launches a Native ScreenSet (NSS / Flutter engine) for [screenSetId]
+     * starting at [initialRoute]. Success routes to the account screen via
+     * the same [LoginUiState] path as credentials login.
+     */
+    fun showNativeScreenSet(context: android.content.Context, screenSetId: String, initialRoute: String = "login") {
+        repository.showNativeScreenSet(
+            context = context,
+            screenSetId = screenSetId,
+            initialRoute = initialRoute,
+            onLogin = { account -> uiState = LoginUiState.Success(account) },
+            onError = { error -> uiState = LoginUiState.Error(error.localizedMessage ?: "NSS error", error.errorCode) },
+        )
+    }
+
+    /**
      * Called by [LoginScreen] after it has consumed a [LoginUiState.Success]
      * and navigated to the account screen. Resets state to [LoginUiState.Idle]
      * so that back-navigation does not re-trigger the success handler.

@@ -60,6 +60,20 @@ interface IGigyaRepository {
      */
     fun showScreenSet(screenSet: String): Flow<LoginState>
 
+    /**
+     * Launches a Native ScreenSet (NSS / Flutter engine) for the given hosted
+     * [screenSetId] (e.g. "example_tests") starting at the given [initialRoute]
+     * (e.g. "login"). Invokes [onLogin] on success or [onError] on failure.
+     * Requires a [Context] to launch [NssActivity].
+     */
+    fun showNativeScreenSet(
+        context: android.content.Context,
+        screenSetId: String,
+        initialRoute: String,
+        onLogin: (MyAccount) -> Unit,
+        onError: (com.gigya.android.sdk.network.GigyaError) -> Unit,
+    )
+
     /** Phone OTP login. Emits [LoginState.OTPPending] when the SMS has been sent. */
     fun otpLogin(phoneNumber: String): Flow<LoginState>
 

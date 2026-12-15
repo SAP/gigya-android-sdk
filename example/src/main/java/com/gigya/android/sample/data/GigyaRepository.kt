@@ -34,6 +34,8 @@ import com.gigya.android.sdk.tfa.resolvers.totp.IVerifyTOTPResolver
 import com.gigya.android.sdk.tfa.resolvers.totp.RegisterTOTPResolver
 import com.gigya.android.sdk.tfa.resolvers.totp.VerifyTOTPResolver
 import com.gigya.android.sdk.session.SessionStateObserver
+import com.gigya.android.sdk.nss.GigyaNss
+import com.gigya.android.sdk.nss.NssEvents
 import com.gigya.android.sdk.ui.plugin.GigyaPluginEvent
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
@@ -140,6 +142,36 @@ class GigyaRepository : IGigyaRepository {
             },
         )
         awaitClose { }
+    }
+
+    override fun showNativeScreenSet(
+        context: android.content.Context,
+        screenSetId: String,
+        initialRoute: String,
+        onLogin: (MyAccount) -> Unit,
+        onError: (GigyaError) -> Unit,
+    ) {
+        GigyaNss.getInstance()
+            .loadFromAssets(screenSetId)
+            .initialRoute(initialRoute)
+            .events(object : NssEvents<MyAccount>() {
+                override fun onError(screenId: String, error: GigyaError) {
+                    onError(error)
+                }
+
+                override fun onCancel() {
+                    // No-op — activity just finishes.
+                }
+
+                override fun onScreenSuccess(
+                    screenId: String,
+                    action: String,
+                    accountObj: MyAccount?
+                ) {
+                    if (accountObj != null) onLogin(accountObj)
+                }
+            })
+            .show(context)
     }
 
     /**

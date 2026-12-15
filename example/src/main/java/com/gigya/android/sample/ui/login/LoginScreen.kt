@@ -68,6 +68,7 @@ fun LoginScreen(
     modifier: Modifier = Modifier,
 ) {
     val activity = LocalContext.current as? FragmentActivity
+    val context = LocalContext.current
 
     // Trigger biometric unlock automatically if session is locked on launch.
     LaunchedEffect(viewModel.uiState) {
@@ -96,6 +97,7 @@ fun LoginScreen(
         onSocialLogin = viewModel::socialLogin,
         onSsoLogin = viewModel::ssoLogin,
         onShowScreenSet = { viewModel.showScreenSet("Default-RegistrationLogin") },
+        onShowNativeScreenSet = { viewModel.showNativeScreenSet(context, "nss-example") },
         onOtpLogin = onNavigateToOTP,
         onSettings = onNavigateToSettings,
         modifier = modifier,
@@ -117,6 +119,7 @@ fun LoginScreenContent(
     onSocialLogin: (provider: String) -> Unit,
     onSsoLogin: () -> Unit,
     onShowScreenSet: () -> Unit,
+    onShowNativeScreenSet: () -> Unit,
     onOtpLogin: () -> Unit,
     onSettings: () -> Unit,
     modifier: Modifier = Modifier,
@@ -238,6 +241,11 @@ fun LoginScreenContent(
                 onClick = onShowScreenSet,
                 tag = TestTags.BTN_SHOW_SCREENSET,
             )
+            PrimaryButton(
+                text = "Native ScreenSet",
+                onClick = onShowNativeScreenSet,
+                tag = TestTags.BTN_SHOW_NATIVE_SCREENSET,
+            )
 
             // ── Status ─────────────────────────────────────────────────────
             Spacer(Modifier.height(8.dp))
@@ -272,6 +280,7 @@ private fun LoginScreenIdlePreview() {
             onSocialLogin = {},
             onSsoLogin = {},
             onShowScreenSet = {},
+            onShowNativeScreenSet = {},
             onOtpLogin = {},
             onSettings = {},
         )
@@ -289,6 +298,7 @@ private fun LoginScreenLoadingPreview() {
             onSocialLogin = {},
             onSsoLogin = {},
             onShowScreenSet = {},
+            onShowNativeScreenSet = {},
             onOtpLogin = {},
             onSettings = {},
         )
@@ -306,6 +316,7 @@ private fun LoginScreenErrorPreview() {
             onSocialLogin = {},
             onSsoLogin = {},
             onShowScreenSet = {},
+            onShowNativeScreenSet = {},
             onOtpLogin = {},
             onSettings = {},
         )
