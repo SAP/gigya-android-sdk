@@ -252,6 +252,11 @@ class NssActivity<T : GigyaAccount> : androidx.fragment.app.FragmentActivity() {
     }
 
     override fun onDestroy() {
+        viewModel?.dispose()
+        viewModel = null
+        val ignitionChannel = Gigya.getContainer().get(IgnitionMethodChannel::class.java)
+        ignitionChannel.flutterMethodChannel?.setMethodCallHandler(null)
+        ignitionChannel.flutterMethodChannel = null
         // Make sure we dispose the engine on activity destroy.
         engineLifeCycle?.disposeEngine()
 

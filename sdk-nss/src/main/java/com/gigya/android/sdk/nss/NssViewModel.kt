@@ -68,10 +68,15 @@ class NssViewModel<T : GigyaAccount>(
 
     internal fun dispose() {
         nssEvents = null
+        finishClosure = { }
         screenChannel.dispose()
         logChannel.dispose()
         apiChannel.dispose()
+        dataChannel.dispose()
+        eventsChannel.dispose()
         screenEventsManager.dispose()
+        backInterceptorChannel.setStreamHandler(null)
+        backInterceptorChannelSink = null
     }
 
     /**

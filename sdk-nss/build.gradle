@@ -3,7 +3,7 @@ plugins {
     id 'org.jetbrains.kotlin.android'
 }
 
-def libVersion = "1.9.12"
+def libVersion = "1.9.13"
 
 group = "com.sap.oss.gigya-android-sdk"
 
