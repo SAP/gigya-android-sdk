@@ -144,22 +144,24 @@ public class HttpNetworkProvider extends NetworkProvider {
         }
     }
 
+    private static class DaemonThreadFactory implements ThreadFactory {
+        @Override
+        public Thread newThread(Runnable runnable) {
+            final Thread t = new Thread(runnable);
+            t.setDaemon(true);
+            return t;
+        }
+    }
+
     private static class ExecutorAsyncTask {
 
         private static final String LOG_TAG = "ExecutorAsyncTask";
-        private final IRestAdapterCallback callback;
+        private IRestAdapterCallback callback;
         private final ExecutorService executor;
 
         public ExecutorAsyncTask(IRestAdapterCallback networkCallbacks) {
             callback = networkCallbacks;
-            executor = Executors.newSingleThreadExecutor(new ThreadFactory() {
-                @Override
-                public Thread newThread(Runnable runnable) {
-                    final Thread t = new Thread(runnable);
-                    t.setDaemon(true);
-                    return t;
-                }
-            });
+            executor = Executors.newSingleThreadExecutor(new DaemonThreadFactory());
         }
 
         private Handler handler;
@@ -184,6 +186,7 @@ public class HttpNetworkProvider extends NetworkProvider {
                         public void run() {
                             GigyaLogger.debug(LOG_TAG, "Executor: post execute request with " + request.getUrl());
                             onPostExecute(result);
+                            callback = null;
                             if (executor != null) {
                                 executor.shutdownNow();
                             }

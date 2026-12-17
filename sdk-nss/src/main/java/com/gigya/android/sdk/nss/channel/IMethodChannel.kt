@@ -15,5 +15,6 @@ internal fun IMethodChannel.setMethodChannelHandler(handler: MethodChannel.Metho
 }
 
 internal fun IMethodChannel.dispose() {
+    flutterMethodChannel?.setMethodCallHandler(null)
     flutterMethodChannel = null
 }
